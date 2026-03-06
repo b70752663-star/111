@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高珍珍的视频作品集</title>
+    <!-- 引入 Tailwind CSS 进行快速样式构建 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Lucide Icons 图标库 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- 引入类似 Apple 风格的无衬线字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        appleDark: '#1d1d1f',
+                        appleGray: '#f5f5f7',
+                        appleLightGray: '#86868b',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #1d1d1f;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 浅色模式滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5f5f7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d1d6;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c7c7cc;
+        }
+
+        /* 滚动进入视口时的动画类 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 视频卡片悬停效果 */
+        .video-card {
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .video-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        
+        .play-btn-overlay {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+        }
+        .video-card:hover .play-btn-overlay {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="selection:bg-black selection:text-white relative">
+
+    <!-- 顶部导航栏 (浅色毛玻璃效果) -->
+    <nav id="navbar" class="fixed w-full z-50 top-0 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-black/10">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="text-xl font-bold tracking-tighter text-black">PORTFOLIO.</a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-appleLightGray">
+                <a href="#category-1" class="hover:text-black transition-colors">奥运会短片</a>
+                <a href="#category-2" class="hover:text-black transition-colors">校队实习作品</a>
+                <a href="#category-3" class="hover:text-black transition-colors">晨练太极作品</a>
+                <a href="#about" class="hover:text-black transition-colors">关于我</a>
+            </div>
+            <!-- 手机端菜单按钮 -->
+            <button class="md:hidden text-black">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero 首屏区域 -->
+    <header class="relative h-screen flex flex-col items-center justify-center text-center px-4 overflow-hidden">
+        <!-- 浅色背景装饰渐变 -->
+        <div class="absolute inset-0 bg-gradient-to-b from-gray-50 via-white to-white z-0"></div>
+        
+        <div class="relative z-10 reveal active mt-16">
+            <h2 class="text-appleLightGray font-medium text-lg md:text-xl tracking-widest mb-4">高珍珍· 作品集</h2>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-tight mb-6 text-black">
+                用镜头语言，<br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-gray-800 to-gray-400">讲述每一个故事。</span>
+            </h1>
+            <p class="text-gray-500 max-w-2xl mx-auto text-lg md:text-xl mb-10 leading-relaxed">
+                热爱影像表达，专注视觉呈现。
+            </p>
+            <a href="#category-1" class="inline-flex items-center space-x-2 bg-black text-white px-8 py-4 rounded-full font-semibold hover:scale-105 transition-transform shadow-lg hover:shadow-xl">
+                <i data-lucide="play-circle" class="w-5 h-5"></i>
+                <span>观看作品</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- 作品展示主体 -->
+    <main class="max-w-7xl mx-auto px-6 py-20 space-y-32">
+
+        <!-- 分类 1：影视叙事 -->
+        <section id="category-1" class="reveal pt-10">
+            <div class="mb-12 border-b border-black/10 pb-6">
+                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-black">微长片</h2>
+                <p class="text-appleLightGray text-lg"></p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="video-card cursor-pointer group rounded-2xl bg-white" onclick="openVideo('我看改革开放——以北京“双奥之城”的传奇为例.mp4')">
+                    <div class="relative aspect-video rounded-2xl overflow-hidden bg-appleGray border border-gray-100">
+                        <img src="我看改革开放.jpg" alt="封面" class="w-full h-full object-cover group-hover:opacity-90 transition-opacity duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center play-btn-overlay">
+                            <!-- 播放按钮遮罩维持深色，在浅色模式下更突出视频氛围 -->
+                            <div class="bg-black/60 backdrop-blur-md p-4 rounded-full">
+                                <i data-lucide="play" class="w-10 h-10 text-white fill-white ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1">
+                        <h3 class="text-xl font-semibold mb-1 text-black">我看改革开放——以北京“双奥之城”的传奇为例</h3>
+                        <p class="text-appleLightGray text-sm">导演 / 剪辑</p>
+                    </div>
+                </div>
+
+                <div class="video-card cursor-pointer group rounded-2xl bg-white" onclick="openVideo('太极之“捋”.mp4')">
+                    <div class="relative aspect-video rounded-2xl overflow-hidden bg-appleGray border border-gray-100">
+                        <img src="捋图片.jpg" alt="封面" class="w-full h-full object-cover group-hover:opacity-90 transition-opacity duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center play-btn-overlay">
+                            <div class="bg-black/60 backdrop-blur-md p-4 rounded-full">
+                                <i data-lucide="play" class="w-10 h-10 text-white fill-white ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1">
+                        <h3 class="text-xl font-semibold mb-1 text-black">太极之“捋”</h3>
+                        <p class="text-appleLightGray text-sm">独立拍摄 / 剪辑</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分类 2：商业视觉 -->
+        <section id="category-2" class="reveal pt-10">
+            <div class="mb-12 border-b border-black/10 pb-6">
+                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-black">校队实习作品</h2>
+                <p class="text-appleLightGray text-lg">活动宣发 / 活动混剪</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="video-card cursor-pointer group rounded-2xl bg-white" onclick="openVideo('校队.mp4')">
+                    <div class="relative aspect-video rounded-2xl overflow-hidden bg-appleGray border border-gray-100">
+                        <img src="校队.jpg" alt="封面" class="w-full h-full object-cover group-hover:opacity-90 transition-opacity duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center play-btn-overlay">
+                            <div class="bg-black/60 backdrop-blur-md p-4 rounded-full">
+                                <i data-lucide="play" class="w-10 h-10 text-white fill-white ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1">
+                        <h3 class="text-xl font-semibold mb-1 text-black">校队训练日常</h3>
+                        <p class="text-appleLightGray text-sm">独立策划 / 拍摄 / 剪辑 </p>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分类 3：新锐短片 -->
+        <section id="category-3" class="reveal pt-10">
+            <div class="mb-12 border-b border-black/10 pb-6">
+                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-black">晨练太极作品</h2>
+                <p class="text-appleLightGray text-lg">社交媒体短视频 / 创意碎片</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="video-card cursor-pointer group rounded-2xl bg-white" onclick="openVideo('太极步法.mp4')">
+                    <div class="relative aspect-[9/16] rounded-2xl overflow-hidden bg-appleGray border border-gray-100">
+                        <img src="封面图.JPG" alt="封面" class="w-full h-full object-cover group-hover:opacity-90 transition-opacity duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center play-btn-overlay">
+                            <div class="bg-black/60 backdrop-blur-md p-3 rounded-full">
+                                <i data-lucide="play" class="w-8 h-8 text-white fill-white ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1">
+                        <h3 class="text-lg font-semibold mb-1 text-black">太极步法</h3>
+                        <p class="text-appleLightGray text-sm">抖音爆款</p>
+                    </div>
+                </div>
+
+                <div class="video-card cursor-pointer group rounded-2xl bg-white" onclick="window.open('https://v.douyin.com/hlb-7XkGvGM/', '_blank')">
+                    <div class="relative aspect-[9/16] rounded-2xl overflow-hidden bg-appleGray border border-gray-100">
+                        <img src="作品数据.jpg" alt="封面" class="w-full h-full object-cover group-hover:opacity-90 transition-opacity duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center play-btn-overlay">
+                            <div class="bg-black/60 backdrop-blur-md p-3 rounded-full">
+                                <i data-lucide="play" class="w-8 h-8 text-white fill-white ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 px-1">
+                        <h3 class="text-lg font-semibold mb-1 text-black">太极</h3>
+                        <p class="text-appleLightGray text-sm">抖音作品 · 点击跳转到抖音主页</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 关于我模块 -->
+        <section id="about" class="reveal py-20 border-t border-black/10 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-8 text-black">感谢您的观看</h2>
+            <p class="text-gray-500 max-w-2xl mx-auto text-lg mb-10 leading-relaxed">
+                我是高珍珍，一名就读于北京体育大学网络与新媒体专业的大二学生。熟练掌握 Premiere,剪映等剪辑软件。拥有网感，懂文案，能独立完成拍摄与剪辑全流程。期待能加入您的团队！
+            </p>
+            <a href="mailto:1976446123@qq.com" class="inline-flex items-center space-x-2 bg-black text-white px-8 py-4 rounded-full font-semibold hover:scale-105 transition-transform shadow-lg hover:shadow-xl">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+                <span>发送邮件联系我</span>
+            </a>
+        </section>
+    </main>
+
+    <footer class="border-t border-black/10 py-10 text-center text-appleLightGray text-sm bg-gray-50/50">
+        <p>&copy; 高珍珍 Video Portfolio. All rights reserved.</p>
+        <p class="mt-2">Made with passion for New Media Internship.</p>
+    </footer>
+
+    <!-- 全屏视频播放器 Modal (播放器保持暗黑模式，更沉浸) -->
+    <div id="videoModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/95 backdrop-blur-lg opacity-0 transition-opacity duration-500">
+        <button onclick="closeVideo()" class="absolute top-6 right-6 p-3 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 rounded-full transition-all z-50">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <div class="w-full max-w-6xl px-4 relative">
+            <video id="modalPlayer" controls playsinline class="w-full max-h-[85vh] rounded-xl shadow-2xl bg-black outline-none border border-white/10">
+                <source src="" type="video/mp4">
+                您的浏览器不支持视频播放。
+            </video>
+        </div>
+    </div>
+
+    <!-- 🌟 新增：基于 Gemini API 的 AI 助手 UI 🌟 -->
+    <button id="ai-chat-btn" class="fixed bottom-6 right-6 bg-black text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform z-50">
+        <i data-lucide="bot" class="w-6 h-6"></i>
+    </button>
+
+    <div id="ai-chat-box" class="fixed bottom-24 right-6 w-80 sm:w-96 bg-white border border-gray-200 rounded-2xl shadow-2xl flex-col hidden z-50 overflow-hidden transform transition-all origin-bottom-right">
+        <div class="bg-gray-50 p-4 border-b border-gray-200 flex justify-between items-center">
+            <div class="flex items-center space-x-2 text-black">
+                <i data-lucide="sparkles" class="w-5 h-5 text-gray-700"></i>
+                <span class="font-semibold text-sm">作品集 AI 助手</span>
+            </div>
+            <button id="close-chat-btn" class="text-gray-400 hover:text-black transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <div id="chat-messages" class="flex-1 p-4 overflow-y-auto h-72 space-y-4 bg-white text-sm">
+            <div class="bg-gray-100 text-black p-3 rounded-tr-xl rounded-br-xl rounded-bl-xl inline-block max-w-[85%]">
+                👋 你好！我是这个作品集的专属 AI 助手。你可以向我提问关于作者的技术栈、项目经历，或者视频的创意来源！
+            </div>
+        </div>
+        <div class="p-3 border-t border-gray-200 bg-white flex items-center">
+            <input type="text" id="chat-input" class="flex-1 bg-gray-100 text-black border-none rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-black transition-shadow" placeholder="输入您的问题...">
+            <button id="send-chat-btn" class="ml-2 bg-black text-white p-2 rounded-full hover:bg-gray-800 transition-colors">
+                <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- 交互脚本 -->
+    <script>
+        // 初始化图标
+        lucide.createIcons();
+
+        // --- 页面滚动元素淡入动画 ---
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        };
+        const revealOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
+        revealElements.forEach(el => {
+            if(!el.classList.contains('active')){
+                revealObserver.observe(el);
+            }
+        });
+
+        // --- 视频 Modal 控制逻辑 ---
+        const modal = document.getElementById('videoModal');
+        const player = document.getElementById('modalPlayer');
+
+        function openVideo(videoSrc) {
+            document.body.style.overflow = 'hidden';
+            player.src = videoSrc;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => { modal.classList.remove('opacity-0'); }, 10);
+            player.play().catch(e => console.log("Auto-play prevented"));
+        }
+
+        function closeVideo() {
+            document.body.style.overflow = '';
+            player.pause();
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                player.src = '';
+            }, 500);
+        }
+
+        modal.addEventListener('click', function(e) { if (e.target === modal) closeVideo(); });
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeVideo(); });
+
+        // --- 🌟 Gemini AI 助手逻辑 🌟 ---
+        const apiKey = ""; // 运行环境将自动注入密钥
+        const chatBtn = document.getElementById('ai-chat-btn');
+        const chatBox = document.getElementById('ai-chat-box');
+        const closeChatBtn = document.getElementById('close-chat-btn');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const sendChatBtn = document.getElementById('send-chat-btn');
+
+        // 打开/关闭聊天框
+        chatBtn.addEventListener('click', () => {
+            chatBox.classList.toggle('hidden');
+            chatBox.classList.toggle('flex');
+        });
+        closeChatBtn.addEventListener('click', () => {
+            chatBox.classList.add('hidden');
+            chatBox.classList.remove('flex');
+        });
+
+        // 调用 Gemini API (带指数退避重试)
+        async function fetchGeminiWithRetry(prompt, retries = 5) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            // 系统提示词：配置 AI 的人设
+            const systemPrompt = "你是这个网络与新媒体学生视频作品集的 AI 智能助手。你的任务是解答面试官或访客关于作者技能、经验和作品的问题。作者熟练掌握 Premiere, After Effects, DaVinci Resolve。作者擅长纪录片、商业广告宣发以及短视频拍摄剪辑。回答要保持专业、自信、简短并且有礼貌，字数尽量控制在 100 字以内。";
+            
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            const delays = [1000, 2000, 4000, 8000, 16000];
+
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    
+                    const result = await response.json();
+                    return result.candidates?.[0]?.content?.parts?.[0]?.text || "抱歉，我目前无法回答这个问题。";
+                } catch (error) {
+                    if (i === retries - 1) return "网络波动，无法连接到 AI 大脑，请稍后再试。";
+                    await new Promise(res => setTimeout(res, delays[i]));
+                }
+            }
+        }
+
+        // 处理发送消息
+        async function handleSend() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            // 显示用户发送的消息
+            appendMessage(text, 'user');
+            chatInput.value = '';
+
+            // 显示加载中状态
+            const loadingId = appendMessage('正在思考...', 'ai', true);
+
+            // 请求 Gemini
+            const reply = await fetchGeminiWithRetry(text);
+
+            // 将加载中文字替换为实际回答，移除闪烁动画
+            const loadingMsgElement = document.getElementById(loadingId);
+            loadingMsgElement.innerText = reply;
+            loadingMsgElement.classList.remove('animate-pulse');
+            chatMessages.scrollTop = chatMessages.scrollHeight; // 滚动到底部
+        }
+
+        sendChatBtn.addEventListener('click', handleSend);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleSend();
+        });
+
+        // 将消息插入聊天框
+        function appendMessage(text, sender, isLoading = false) {
+            const id = 'msg-' + Date.now();
+            const wrapper = document.createElement('div');
+            
+            if (sender === 'user') {
+                wrapper.className = 'w-full flex justify-end';
+                wrapper.innerHTML = `<div class="bg-black text-white p-3 rounded-tl-xl rounded-tr-xl rounded-bl-xl inline-block max-w-[85%] text-left shadow-sm">${text}</div>`;
+            } else {
+                wrapper.className = 'w-full flex justify-start';
+                wrapper.innerHTML = `<div id="${id}" class="bg-gray-100 text-black p-3 rounded-tr-xl rounded-br-xl rounded-bl-xl inline-block max-w-[85%] shadow-sm ${isLoading ? 'animate-pulse text-gray-500' : ''}">${text}</div>`;
+            }
+            
+            chatMessages.appendChild(wrapper);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return id;
+        }
+    </script>
+</body>
+</html>
